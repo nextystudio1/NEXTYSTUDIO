@@ -1,108 +1,1304 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NextyStudio</title><meta name="description" content="NextyStudio, studio kreatif digital: aplikasi, website, serta komputer dan handphone."><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj48c3RvcCBzdG9wLWNvbG9yPSIjN2M1Y2ZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzVlMGQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTAwIiByPSI5NiIgZmlsbD0iIzBiMGExZiIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iODYiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSI0MDAgMTQwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iMTgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTYyIDE0MlY2NkwxMjggMTM0VjYwIi8+PHBhdGggZD0iTTEwNiA3OEwxMjggNTZMMTUwIDc4Ii8+PC9nPjwvc3ZnPg==">
-<style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#2a2170,#0b0a1f 65%) #0b0a1f;color:#f2f0ff;font-family:"Segoe UI",Roboto,system-ui,sans-serif;line-height:1.6;text-align:center}
-a{color:inherit;text-decoration:none}
-#tombol{position:fixed;top:16px;right:16px;z-index:3;width:48px;height:48px;border:0;border-radius:50%;background:#fff;cursor:pointer}
-#tombol i{display:block;width:22px;height:2px;margin:5px auto;background:#0b0a1f;transition:transform .3s,opacity .3s}
-.terbuka #tombol i:nth-child(1){transform:translateY(7px) rotate(45deg)}.terbuka #tombol i:nth-child(2){opacity:0}.terbuka #tombol i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-nav{position:fixed;inset:0;z-index:2;background:#0b0a1ff5;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;padding:72px 0 32px;gap:14px;font-size:1.5rem;font-weight:700;clip-path:circle(0 at calc(100% - 40px) 40px);visibility:hidden;transition:clip-path .5s,visibility .5s}
-.terbuka nav{clip-path:circle(150% at calc(100% - 40px) 40px);visibility:visible}
-section{display:none;max-width:760px;margin:auto;padding:72px 22px 48px}
-section.buka{display:block}section.buka>*{animation:masuk .7s both}section.buka>*:nth-child(2){animation-delay:.12s}section.buka>*:nth-child(n+3){animation-delay:.24s}
-.logo{display:block;width:190px;height:190px;margin:0 auto;border-radius:50%;box-shadow:0 0 50px #7c5cff88;animation:apung 4s ease-in-out infinite!important}
-h1{font-size:clamp(2.4rem,10vw,4rem);margin:24px 0 8px}h2{font-size:2rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.kartu{background:#ffffff12;border:1px solid #ffffff26;border-radius:24px;padding:24px}
-.btn{display:inline-block;background:#fff;color:#1a1450;padding:12px 26px;border-radius:99px;font-weight:700;margin-top:8px;transition:transform .2s}.btn:hover{transform:scale(1.06)}
-footer{padding:28px 20px;border-top:1px solid #ffffff22}
-@keyframes masuk{from{opacity:0;transform:translateY(34px) scale(.96)}}
-@keyframes apung{50%{transform:translateY(-12px)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-summary{cursor:pointer}details{text-align:left}
-#buka{position:fixed;inset:0;z-index:9;border:0;width:100%;background:#0b0a1f;color:#fff;font:700 1.1rem sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;cursor:pointer}
-.slogan{font-size:1.35rem;max-width:520px;margin:0 auto 28px}.ident{margin-bottom:24px}.ik{font-size:2.2rem}.ident h3{margin:8px 0 4px}.ident p{margin:0;color:#cbc6ee}
-.ident .kartu{animation:masuk .7s both}.ident .kartu:nth-child(2){animation-delay:.2s}.ident .kartu:nth-child(3){animation-delay:.4s}
-.ikonapp{width:110px;height:110px}.info{text-align:center}.info summary{list-style:none;font-size:1.3rem;font-weight:700;margin:10px 0}.info summary::-webkit-details-marker{display:none}
-.info summary span{display:inline-block;font-size:.8rem;margin-left:6px;transition:transform .3s}.info[open] summary span{transform:rotate(180deg)}.info[open] p{animation:masuk .4s both}
-#karya .grid{align-items:start}
-.ket{text-align:left}.info[open] .ket{animation:masuk .4s both}
-.demo{display:flex;align-items:center;justify-content:center;position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#ffffff14;color:#cbc6ee}
-.demo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.harga{font-size:1.4rem;font-weight:700;margin:8px 0}.lihat{display:block;margin-top:10px;text-decoration:underline}
-h3.judul{margin:32px 0 14px}
-</style></head><body>
-<button id="tombol" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
-<nav><a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#layanan">Layanan</a><a href="#toko">Toko</a><a href="#pesan">Cara memesan</a><a href="#karya">Karya</a><a href="#faq">Tanya jawab</a><a href="#panduan">Cara pasang</a><a href="#artikel">Artikel</a><a href="#kontak">Kontak</a></nav>
-<section id="beranda"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj48c3RvcCBzdG9wLWNvbG9yPSIjN2M1Y2ZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzVlMGQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTAwIiByPSI5NiIgZmlsbD0iIzBiMGExZiIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iODYiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSI0MDAgMTQwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iMTgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTYyIDE0MlY2NkwxMjggMTM0VjYwIi8+PHBhdGggZD0iTTEwNiA3OEwxMjggNTZMMTUwIDc4Ii8+PC9nPjwvc3ZnPg==" alt="Logo NextyStudio"><div><h1>NextyStudio</h1><p class="slogan"><b>NextyStudio adalah</b> studio kreatif digital yang mengubah ide menjadi karya berguna.</p><div class="grid ident"><div class="kartu"><div class="ik">🚀</div><h3>Arti Nexty</h3><p>Selalu melangkah ke tahap berikutnya.</p></div><div class="kartu"><div class="ik">💻</div><h3>Bidang kami</h3><p>Aplikasi, website, komputer, dan handphone.</p></div><div class="kartu"><div class="ik">🤝</div><h3>Nilai kami</h3><p>Sederhana, rapi, jujur, dan bermanfaat.</p></div></div></div><div><a class="btn" href="#karya">Lihat karya kami</a></div></section>
-<section id="tentang"><h2>Tentang kami</h2><p>NextyStudio adalah tempat kami berkarya, belajar, dan mencoba ide baru di dunia digital.</p><div class="grid"><div class="kartu"><h3>Visi</h3><p>Menjadi studio digital yang karyanya dipakai dan dipercaya banyak orang.</p></div><div class="kartu"><h3>Misi</h3><p>Membuat produk yang mudah dipakai, terus memperbaikinya, dan mendengarkan pengguna.</p></div></div></section>
-<section id="layanan"><h2>Layanan</h2><div class="grid"><div class="kartu"><h3>Aplikasi Android</h3><p>Membuat aplikasi yang ringan dan mudah digunakan.</p></div><div class="kartu"><h3>Website</h3><p>Halaman untuk profil usaha, sekolah, atau komunitas.</p></div><div class="kartu"><h3>Perangkat komputer &amp; handphone</h3><p>Melayani kebutuhan perangkat komputer dan handphone.</p></div></div><p><a class="btn" href="#pesan">Pesan layanan</a></p></section>
-<section id="toko"><h2>Toko</h2><p>Pilih yang kamu mau, lalu pesan lewat WhatsApp.</p><div><h3 class="judul">Template website</h3><div class="grid" id="daftar-template"></div></div><div><h3 class="judul">Jasa</h3><div class="grid" id="daftar-jasa"></div></div></section>
-<section id="panduan"><h2>Cara pasang aplikasi</h2><div class="grid"><div class="kartu"><h3>1. Unduh</h3><p>Tekan Download di halaman Karya.</p></div><div class="kartu"><h3>2. Izinkan</h3><p>Buka file APK, lalu izinkan pemasangan jika diminta.</p></div><div class="kartu"><h3>3. Pasang</h3><p>Tekan Instal, lalu buka aplikasinya.</p></div></div></section>
-<section id="karya"><h2>Karya kami</h2><div class="grid"><div class="kartu"><img class="ikonapp" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSIjNWIzZGY1Ii8+PGNpcmNsZSBjeD0iNDQiIGN5PSI0NCIgcj0iMjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI4Ii8+PHBhdGggZD0iTTYwIDYwTDc4IDc4IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjQ0IiBjeT0iNDQiIHI9IjciIGZpbGw9IiMzNWUwZDAiLz48L3N2Zz4=" alt="Ikon TapLens">
-<details class="info"><summary>TapLens <span>▼</span></summary><div class="ket"><p><b>TapLens</b> adalah aplikasi otomatis untuk membantu pekerjaan yang berulang di HP Android. TapLens mengenali gambar di layar, lalu mengetuknya untukmu.</p>
-<p><b>Cocok untuk:</b> ketukan yang sama berkali-kali dan tugas rutin yang makan waktu.</p>
-<p><b>Izin yang diminta:</b></p><ul><li>Aksesibilitas, untuk melakukan ketukan.</li><li>Rekam layar, untuk melihat gambar di layar.</li><li>Tampil di atas aplikasi lain, untuk menampilkan kontrol.</li></ul>
-<p>Gunakan dengan bijak dan ikuti aturan aplikasi atau game yang dipakai.</p></div></details>
-<a class="btn" id="unduh-taplens" href="downloads/TapLens.apk" download="TapLens.apk">Download</a></div><div class="kartu"><h3>Karya kedua</h3><p>Segera hadir.</p></div></div></section>
-<section id="faq"><h2>Tanya jawab</h2><div class="grid"><div class="kartu"><h3>Apakah TapLens lewat Google Drive?</h3><p>Tidak. Tekan Download di halaman Karya, file langsung terunduh.</p></div><div class="kartu"><h3>Kenapa muncul izin saat memasang?</h3><p>Android meminta izin untuk aplikasi dari luar Play Store.</p></div><div class="kartu"><h3>Bagaimana menghubungi kami?</h3><p>Lewat nomor, TikTok, atau email di halaman Kontak.</p></div></div></section>
-<section id="artikel"><h2>Artikel</h2><div class="kartu"><p>Artikel kami segera hadir.</p></div></section>
-<section id="pesan"><h2>Cara memesan</h2><div class="grid"><div class="kartu"><h3>1. Hubungi</h3><p>Ceritakan kebutuhanmu lewat WhatsApp.</p></div><div class="kartu"><h3>2. Diskusi</h3><p>Kita bahas detail, waktu, dan biaya.</p></div><div class="kartu"><h3>3. Pengerjaan</h3><p>Kami kerjakan sesuai kesepakatan.</p></div></div><p><a class="btn" href="https://wa.me/6283165222486?text=Halo%20NextyStudio%2C%20saya%20mau%20tanya%20soal%20layanan." target="_blank" rel="noopener">Chat via WhatsApp</a></p></section>
-<section id="kontak"><h2>Hubungi kami</h2><div class="grid"><div class="kartu"><h3>Nomor</h3><p><a href="https://wa.me/6283165222486" target="_blank" rel="noopener"><u>083165222486</u></a></p></div><div class="kartu"><h3>Email</h3><p><a href="mailto:nextystudio1@gmail.com"><u>nextystudio1@gmail.com</u></a></p></div><div class="kartu"><h3>TikTok</h3><p><a href="https://www.tiktok.com/@nextystudio1" target="_blank" rel="noopener"><u>@nextystudio1</u></a></p></div></div></section>
-<footer>© 2026 NextyStudio. <a href="#kontak"><u>Hubungi kami</u></a></footer>
-<script>
-// ====== PRODUK TOKO: ubah di sini ======
-// gambar: misalnya "img/toko1.jpg" | demo: link web contoh | biarkan "" kalau belum ada
-var PRODUK=[
-// contoh, hapus tanda // di depan baris kalau sudah ada produknya:
-// {jenis:"template",nama:"Template Portofolio",isi:"Satu halaman untuk karya dan kontak.",harga:100000,gambar:"",demo:""},
-];
-// ====== sampai sini ======
-["template","jasa"].forEach(function(j){
-if(PRODUK.some(function(p){return p.jenis===j}))return;
-var teks=j==="template"?["Segera hadir","Template website sedang kami siapkan.","Tanya template"]:["Pesan sesuai kebutuhan","Website, aplikasi Android, atau perangkat. Harga dibahas lewat chat.","Tanya harga"];
-document.getElementById("daftar-"+j).innerHTML='<div class="kartu"><h3>'+teks[0]+'</h3><p>'+teks[1]+'</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/6283165222486?text='+encodeURIComponent("Halo NextyStudio, saya mau tanya soal "+(j==="jasa"?"jasa.":"template website."))+'">'+teks[2]+'</a></div>';
-});
-PRODUK.forEach(function(p){
-var jasa=p.jenis==="jasa",harga=(jasa?"Mulai ":"")+"Rp"+p.harga.toLocaleString("id-ID");
-var wa="https://wa.me/6283165222486?text="+encodeURIComponent("Halo NextyStudio, saya mau pesan "+p.nama+" ("+harga+").");
-document.getElementById("daftar-"+p.jenis).insertAdjacentHTML("beforeend",
-'<div class="kartu">'+(jasa&&!p.gambar?'':'<div class="demo">Gambar demo'+(p.gambar?'<img src="'+p.gambar+'" alt="Tampilan '+p.nama+'">':'')+'</div>')+
-'<h3>'+p.nama+'</h3><p>'+p.isi+'</p><p class="harga">'+harga+'</p>'+
-'<a class="btn" href="'+wa+'" target="_blank" rel="noopener">Pesan via WA</a>'+
-(p.demo?'<a class="lihat" href="'+p.demo+'" target="_blank" rel="noopener">Lihat demo</a>':'')+'</div>');
-});
-</script>
-<script>
-// Di GitHub Pages (USERNAME.github.io), tombol Download otomatis mengambil rilis terbaru.
-(function(){var h=location.hostname;if(!/\.github\.io$/.test(h))return;
-document.getElementById("unduh-taplens").href="https://github.com/"+h.split(".")[0]+"/taplens-rilis/releases/latest/download/TapLens.apk";})();
-</script>
-<script>
-var t=document.getElementById('tombol'),b=document.body;
-function menu(v){b.classList.toggle('terbuka',v);t.setAttribute('aria-expanded',v)}
-t.onclick=function(){menu(!b.classList.contains('terbuka'))};
-document.querySelectorAll('nav a').forEach(function(a){a.onclick=function(){menu(false)}});
-function buka(){var id=location.hash.slice(1);if(!document.querySelector('section[id="'+id+'"]'))id='beranda';
-document.querySelectorAll('section').forEach(function(s){s.classList.toggle('buka',s.id===id)});scrollTo(0,0)}
-addEventListener('hashchange',buka);buka();
-</script><button id="buka"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj48c3RvcCBzdG9wLWNvbG9yPSIjN2M1Y2ZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzVlMGQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTAwIiByPSI5NiIgZmlsbD0iIzBiMGExZiIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iODYiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSI0MDAgMTQwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iMTgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTYyIDE0MlY2NkwxMjggMTM0VjYwIi8+PHBhdGggZD0iTTEwNiA3OEwxMjggNTZMMTUwIDc4Ii8+PC9nPjwvc3ZnPg==" alt="">Ketuk untuk masuk</button>
-<script>
-(function(){
-var c,n=0,timer;
-var akor=[[261.6,329.6,392],[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7]];
-function nada(f,t,d,v){var o=c.createOscillator(),g=c.createGain();o.frequency.value=f;
-g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.2);g.gain.linearRampToValueAtTime(0,t+d);
-o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d)}
-function main(){var a=akor[n++%4],t=c.currentTime;a.forEach(function(f){nada(f,t,4,.035)});
-for(var i=0;i<8;i++)nada(a[i%3]*2,t+i*.5,.6,.03)}
-function putar(){var A=window.AudioContext||window.webkitAudioContext;if(!A||timer)return;
-c=c||new A();c.resume().then(function(){if(timer)return;main();timer=setInterval(main,4000)})}
-document.addEventListener('visibilitychange',function(){if(!c)return;
-if(document.hidden){clearInterval(timer);timer=null;c.suspend()}else putar()});
-addEventListener('pagehide',function(){clearInterval(timer);timer=null;if(c)c.suspend()});
-addEventListener('pageshow',function(e){if(e.persisted&&c)putar()});
-var layar=document.getElementById('buka');
-layar.onclick=function(){layar.remove();putar()};
-})();
-</script></body></html>
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NextyStudio — Digital Studio, Aplikasi &amp; Web</title>
+  <meta name="description" content="NextyStudio adalah studio kreatif digital yang membangun aplikasi Android, website profesional, serta solusi perangkat komputer dan handphone.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nextystudio.my.id/">
+  <meta property="og:title" content="NextyStudio — Digital Studio, Aplikasi &amp; Web">
+  <meta property="og:description" content="Studio kreatif digital yang membangun aplikasi Android (TapLens), website modern, serta solusi perangkat komputer dan handphone.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NextyStudio — Digital Studio, Aplikasi &amp; Web">
+  <meta name="twitter:description" content="Studio kreatif digital yang membangun aplikasi Android (TapLens), website modern, serta solusi perangkat komputer dan handphone.">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj48c3RvcCBzdG9wLWNvbG9yPSIjN2M1Y2ZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzVlMGQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTAwIiByPSI5NiIgZmlsbD0iIzBiMGExZiIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iODYiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSI0MDAgMTQwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iMTgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTYyIDE0MlY2NkwxMjggMTM0VjYwIi8+PHBhdGggZD0iTTEwNiA3OEwxMjggNTZMMTUwIDc4Ii8+PC9nPjwvc3ZnPg==">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07070c;
+      --bg-elevated: #0f1018;
+      --bg-card: rgba(255, 255, 255, 0.03);
+      --bg-card-hover: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f4f4f8;
+      --text-muted: #9898b2;
+      --accent: #7c5cff;
+      --accent-2: #35e0d0;
+      --radius: 16px;
+      --radius-lg: 24px;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, #000 40%, transparent 100%);
+      pointer-events: none;
+    }
+    .bg-glow {
+      position: fixed;
+      top: -220px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 520px;
+      z-index: -1;
+      background: radial-gradient(ellipse at center, rgba(124,92,255,0.22), rgba(53,224,208,0.08) 45%, transparent 72%);
+      filter: blur(60px);
+      pointer-events: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 7, 12, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .brand img { width: 34px; height: 34px; border-radius: 50%; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .nav-links a {
+      padding: 8px 13px;
+      border-radius: 999px;
+      transition: color .2s, background .2s;
+    }
+    .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .nav-links a.active {
+      color: var(--text);
+      background: rgba(124, 92, 255, 0.16);
+      border: 1px solid rgba(124, 92, 255, 0.35);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .menu-btn span { display: block; width: 18px; height: 1.8px; background: var(--text); }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      padding: 16px 24px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+      gap: 6px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { color: var(--text-muted); font-weight: 500; padding: 10px 14px; border-radius: 10px; }
+    .mobile-menu a.active { color: var(--text); background: rgba(124,92,255,0.16); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #ffffff 0%, #e4e1ff 100%);
+      color: #0b0a1f;
+      box-shadow: 0 8px 24px rgba(124, 92, 255, 0.22);
+    }
+    .btn-primary:hover { box-shadow: 0 10px 28px rgba(124, 92, 255, 0.35); }
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover { background: var(--bg-card-hover); }
+    .btn-sm { padding: 8px 16px; font-size: 0.84rem; }
+
+    /* Multi-Page View System */
+    main { flex: 1; }
+    .page {
+      display: none;
+      padding: 64px 0 88px;
+      animation: pageIn .32s ease both;
+    }
+    .page.active { display: block; }
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Typography */
+    .section-head { max-width: 680px; margin-bottom: 40px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-2);
+      background: rgba(53, 224, 208, 0.08);
+      border: 1px solid rgba(53, 224, 208, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .section-head h1, .section-head h2 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+    .section-head p { color: var(--text-muted); font-size: 1.03rem; }
+
+    /* Hero (Beranda) */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+      padding-top: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.2vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      margin-bottom: 20px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 0%, #c4b5fd 50%, #35e0d0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-desc { color: var(--text-muted); font-size: 1.1rem; max-width: 540px; margin-bottom: 32px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    .stat strong { display: block; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
+    .stat span { font-size: 0.82rem; color: var(--text-muted); }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+    }
+    .hero-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.16); display: block; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .status-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #34d399; }
+    .hero-logo-wrap { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
+    .hero-logo-wrap img { width: 68px; height: 68px; border-radius: 50%; box-shadow: 0 0 32px rgba(124,92,255,0.35); }
+    .hero-logo-wrap h3 { font-size: 1.25rem; font-weight: 700; }
+    .hero-logo-wrap p { font-size: 0.85rem; color: var(--text-muted); }
+    .mini-list { display: flex; flex-direction: column; gap: 10px; }
+    .mini-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.88rem;
+      transition: border-color .2s, background .2s;
+    }
+    .mini-item:hover { border-color: var(--border-strong); background: rgba(255,255,255,0.06); }
+    .mini-item span { color: var(--accent-2); font-size: 0.82rem; font-weight: 600; }
+
+    /* Social Proof / Testimoni */
+    .trust-block { margin-top: 64px; }
+    .trust-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.02em; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .testi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .stars { color: #fbbf24; font-size: 0.9rem; letter-spacing: 2px; }
+    .testi-card p { color: #dcdbe8; font-size: 0.92rem; line-height: 1.6; }
+    .testi-author strong { display: block; font-size: 0.88rem; }
+    .testi-author span { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* Bento & Cards */
+    .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: border-color .2s, background .2s;
+    }
+    .card:hover { border-color: var(--border-strong); background: var(--bg-card-hover); }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    .span-8 { grid-column: span 8; }
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      background: linear-gradient(135deg, rgba(124,92,255,0.18), rgba(53,224,208,0.12));
+      border: 1px solid rgba(124,92,255,0.28);
+      margin-bottom: 18px;
+    }
+    .card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+    .card p { color: var(--text-muted); font-size: 0.94rem; }
+
+    /* Toko: Toolbar Pencarian & Filter Kategori */
+    .store-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+    .filter-btn:hover { color: var(--text); background: var(--bg-card-hover); }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 320px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .search-box input:focus { border-color: var(--accent-2); }
+    .search-box input::placeholder { color: var(--text-muted); }
+
+    /* Toko: Kartu Produk (Gambar + Nama + Harga, klik langsung ke WA) */
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-2);
+      background: var(--bg-card-hover);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+    .product-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      overflow: hidden;
+      position: relative;
+    }
+    .product-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+    .product-card:hover .product-thumb img { transform: scale(1.04); }
+    .cat-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(7, 7, 12, 0.78);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #e4e1ff;
+      backdrop-filter: blur(8px);
+    }
+    .product-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; }
+    .product-name { font-size: 1.05rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+    .product-price { font-size: 1.18rem; font-weight: 800; color: var(--accent-2); }
+    .product-hint {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .product-card:hover .product-hint { color: #ffffff; }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    /* Product Spotlight (TapLens) */
+    .spotlight {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(124,92,255,0.1), rgba(53,224,208,0.04) 55%, rgba(255,255,255,0.02));
+      border: 1px solid var(--border-strong);
+      border-radius: 28px;
+      padding: 44px;
+      margin-bottom: 32px;
+    }
+    .spotlight-app { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .spotlight-app img { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 12px 32px rgba(91, 61, 245, 0.4); }
+    .spotlight h3 { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.03em; }
+    .spotlight .tag { font-size: 0.78rem; color: var(--accent-2); font-weight: 600; }
+    .spotlight p.lead { color: var(--text-muted); font-size: 1rem; margin-bottom: 24px; }
+    .feature-list { list-style: none; display: grid; gap: 12px; margin-bottom: 28px; }
+    .feature-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.92rem; color: #dddcf0; }
+    .feature-list li::before { content: "✓"; color: var(--accent-2); font-weight: 800; flex-shrink: 0; }
+    .perm-box {
+      background: rgba(7, 7, 12, 0.65);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .perm-box h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 14px; }
+    .perm-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .perm-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .perm-item strong { display: block; font-size: 0.88rem; margin-bottom: 2px; }
+    .perm-item span { font-size: 0.82rem; color: var(--text-muted); }
+
+    /* Steps & FAQ */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step-num { font-size: 0.82rem; font-weight: 700; color: var(--accent-2); margin-bottom: 12px; display: block; }
+    .faq-list { display: grid; gap: 12px; max-width: 820px; }
+    details.faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+    }
+    details.faq-item[open] { border-color: var(--border-strong); background: var(--bg-card-hover); }
+    details.faq-item summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 0.98rem;
+      gap: 16px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; font-size: 1.25rem; color: var(--text-muted); }
+    details.faq-item[open] summary::after { content: "−"; color: var(--accent-2); }
+    details.faq-item p { margin-top: 12px; color: var(--text-muted); font-size: 0.92rem; }
+
+    /* CTA Banner */
+    .cta-banner {
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(124,92,255,0.22), rgba(7,7,12,0.4) 70%);
+      border: 1px solid var(--border-strong);
+      border-radius: 28px;
+      padding: 48px 28px;
+      margin-top: 48px;
+    }
+    .cta-banner h2 { font-size: clamp(1.7rem, 3.2vw, 2.2rem); font-weight: 800; margin-bottom: 12px; }
+    .cta-banner p { color: var(--text-muted); max-width: 520px; margin: 0 auto 24px; }
+
+    /* Legal / Kebijakan Cards */
+    .legal-stack { display: grid; gap: 18px; max-width: 820px; }
+
+    /* Corporate Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 56px 0 32px;
+      background: rgba(7, 7, 12, 0.92);
+      margin-top: auto;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-brand p { color: var(--text-muted); font-size: 0.9rem; max-width: 320px; margin-top: 14px; }
+    .footer-meta { margin-top: 12px; font-size: 0.82rem; color: #cbc6ee; }
+    .footer-col h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+    .footer-col ul { list-style: none; display: grid; gap: 10px; }
+    .footer-col a { font-size: 0.88rem; color: var(--text-muted); transition: color .2s; }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+
+    /* Review / Testimoni Form (Asli) */
+    .review-empty {
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 24px;
+    }
+    .review-form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      max-width: 640px;
+      margin-top: 24px;
+    }
+    .review-form-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
+    .review-form-card p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 18px; }
+    .star-picker { display: flex; gap: 8px; margin-bottom: 16px; }
+    .star-pick {
+      font-size: 1.7rem;
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.22);
+      cursor: pointer;
+      transition: transform .15s, color .15s;
+      line-height: 1;
+      padding: 2px;
+    }
+    .star-pick.selected, .star-pick:hover { color: #fbbf24; transform: scale(1.1); }
+    .review-field { margin-bottom: 14px; }
+    .review-field label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; color: #dddcf0; }
+    .review-field input, .review-field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .review-field input:focus, .review-field textarea:focus { border-color: var(--accent-2); }
+    .review-field textarea { min-height: 90px; resize: vertical; }
+    .review-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 10px; }
+
+    /* Floating WhatsApp Button */
+    .wa-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: #25d366;
+      color: #06210f;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.35);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .wa-float:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(37, 211, 102, 0.45); }
+    .wa-float svg { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .spotlight, .testi-grid { grid-template-columns: 1fr; }
+      .span-6, .span-4, .span-8 { grid-column: span 12; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 760px) {
+      .nav-links, .nav-actions .btn-primary { display: none; }
+      .menu-btn { display: flex; }
+      .page { padding: 40px 0 64px; }
+      .spotlight { padding: 28px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+      .store-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .product-body { padding: 14px; }
+      .product-name { font-size: 0.94rem; }
+      .product-price { font-size: 1.02rem; }
+      .search-box { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="container nav-inner">
+      <a class="brand" href="#beranda">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj48c3RvcCBzdG9wLWNvbG9yPSIjN2M1Y2ZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzVlMGQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTAwIiByPSI5NiIgZmlsbD0iIzBiMGExZiIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iODYiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSI0MDAgMTQwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iMTgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTYyIDE0MlY2NkwxMjggMTM0VjYwIi8+PHBhdGggZD0iTTEwNiA3OEwxMjggNTZMMTUwIDc4Ii8+PC9nPjwvc3ZnPg==" alt="Logo NextyStudio">
+        <span>NextyStudio</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#beranda" data-nav="beranda">Beranda</a>
+        <a href="#tentang" data-nav="tentang">Tentang</a>
+        <a href="#layanan" data-nav="layanan">Layanan</a>
+        <a href="#produk" data-nav="produk">Produk</a>
+        <a href="#toko" data-nav="toko">Toko</a>
+        <a href="#alur" data-nav="alur">Alur Kerja</a>
+        <a href="#faq" data-nav="faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="https://wa.me/6283165222486?text=Halo%20NextyStudio%2C%20saya%20mau%20diskusi%20soal%20layanan." target="_blank" rel="noopener">Hubungi Kami</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#beranda" data-nav="beranda">Beranda</a>
+      <a href="#tentang" data-nav="tentang">Tentang Kami</a>
+      <a href="#layanan" data-nav="layanan">Layanan</a>
+      <a href="#produk" data-nav="produk">Produk</a>
+      <a href="#toko" data-nav="toko">Toko</a>
+      <a href="#alur" data-nav="alur">Alur Kerja</a>
+      <a href="#faq" data-nav="faq">FAQ</a>
+      <a href="#kebijakan" data-nav="kebijakan">Ketentuan &amp; Privasi</a>
+      <a class="btn btn-primary" style="margin-top:8px;" href="https://wa.me/6283165222486?text=Halo%20NextyStudio%2C%20saya%20mau%20diskusi%20soal%20layanan." target="_blank" rel="noopener">Chat via WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HALAMAN 1: BERANDA -->
+    <section class="page" id="page-beranda">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero">
+            <span class="eyebrow">Digital Creative &amp; Tech Studio</span>
+            <h1>Membangun <span class="gradient-text">Produk Digital</span> yang Siap Pakai.</h1>
+            <p class="hero-desc">NextyStudio mengubah ide menjadi aplikasi Android, website profesional, dan solusi perangkat yang rapi, ringan, serta bermanfaat untuk kebutuhan pribadi maupun bisnis.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#produk">Lihat Produk Unggulan</a>
+              <a class="btn btn-secondary" href="#toko">Jelajahi Toko</a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat">
+                <strong>TapLens</strong>
+                <span>Aplikasi otomasi aktif</span>
+              </div>
+              <div class="stat">
+                <strong>Android &amp; Web</strong>
+                <span>Fokus pengembangan utama</span>
+              </div>
+              <div class="stat">
+                <strong>08.00–22.00</strong>
+                <span>Respon cepat via WA (WIB)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-card-top">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <span class="status-pill">NextyStudio Ecosystem</span>
+            </div>
+            <div class="hero-logo-wrap">
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj48c3RvcCBzdG9wLWNvbG9yPSIjN2M1Y2ZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzVlMGQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTAwIiByPSI5NiIgZmlsbD0iIzBiMGExZiIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iODYiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSI0MDAgMTQwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iMTgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTYyIDE0MlY2NkwxMjggMTM0VjYwIi8+PHBhdGggZD0iTTEwNiA3OEwxMjggNTZMMTUwIDc4Ii8+PC9nPjwvc3ZnPg==" alt="Ikon NextyStudio">
+              <div>
+                <h3>NextyStudio</h3>
+                <p>Selalu melangkah ke tahap berikutnya</p>
+              </div>
+            </div>
+            <div class="mini-list">
+              <a class="mini-item" href="#tentang">
+                <strong>Tentang NextyStudio</strong>
+                <span>Profil &amp; Visi →</span>
+              </a>
+              <a class="mini-item" href="#produk">
+                <strong>TapLens APK</strong>
+                <span>Lihat Produk →</span>
+              </a>
+              <a class="mini-item" href="#toko">
+                <strong>Katalog Toko</strong>
+                <span>Order via WA →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimoni / Ulasan Asli -->
+        <div class="trust-block" id="ulasan">
+          <h2 class="trust-title">Ulasan Pengguna &amp; Klien</h2>
+          <div class="testi-grid" id="listUlasan"></div>
+          <div class="review-empty" id="emptyUlasan">Belum ada ulasan yang masuk. Jadilah yang pertama memberikan bintang dan ulasan untuk NextyStudio!</div>
+
+          <form class="review-form-card" id="formUlasan">
+            <h3>Tulis Ulasan Kamu</h3>
+            <p>Ulasanmu membantu orang lain mengenal layanan dan produk NextyStudio.</p>
+            <div class="star-picker" id="starPicker" aria-label="Pilih rating bintang">
+              <button type="button" class="star-pick selected" data-star="1">★</button>
+              <button type="button" class="star-pick selected" data-star="2">★</button>
+              <button type="button" class="star-pick selected" data-star="3">★</button>
+              <button type="button" class="star-pick selected" data-star="4">★</button>
+              <button type="button" class="star-pick selected" data-star="5">★</button>
+            </div>
+            <div class="review-field">
+              <label for="revNama">Nama</label>
+              <input type="text" id="revNama" placeholder="Contoh: Budi" required>
+            </div>
+            <div class="review-field">
+              <label for="revPesan">Ulasan</label>
+              <textarea id="revPesan" placeholder="Ceritakan pengalamanmu memakai produk atau layanan NextyStudio..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Kirim Ulasan</button>
+            <div class="review-note">Sementara ulasan tersimpan lokal di browser. Nanti siap disambungkan ke Firebase Firestore agar muncul untuk semua pengunjung.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 2: TENTANG KAMI -->
+    <section class="page" id="page-tentang">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Tentang Kami</span>
+          <h1>Mengenal lebih dekat <span class="gradient-text">NextyStudio</span>.</h1>
+          <p>NextyStudio adalah studio kreatif digital tempat kami berkarya, belajar, dan membangun solusi teknologi yang benar-benar bermanfaat untuk keseharian maupun bisnis.</p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="card span-6">
+            <div class="card-icon">🎯</div>
+            <h3>Visi Kami</h3>
+            <p>Menjadi studio digital yang karyanya dipakai, diandalkan, dan dipercaya oleh banyak orang melalui produk yang ringan dan mudah digunakan.</p>
+          </div>
+          <div class="card span-6">
+            <div class="card-icon">🚀</div>
+            <h3>Misi Kami</h3>
+            <p>Membuat produk dan layanan yang sederhana namun profesional, terus melakukan pembaruan, serta mendengarkan masukan dari setiap pengguna.</p>
+          </div>
+          <div class="card span-4">
+            <div class="card-icon">✨</div>
+            <h3>Sederhana &amp; Rapi</h3>
+            <p>Desain bersih tanpa elemen yang mengganggu fokus pengguna.</p>
+          </div>
+          <div class="card span-4">
+            <div class="card-icon">⚡</div>
+            <h3>Cepat &amp; Ringan</h3>
+            <p>Optimalisasi performa agar nyaman diakses di berbagai perangkat.</p>
+          </div>
+          <div class="card span-4">
+            <div class="card-icon">🤝</div>
+            <h3>Jujur &amp; Transparan</h3>
+            <p>Harga, fitur, dan izin aplikasi selalu dijelaskan dengan terbuka sejak awal.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 3: LAYANAN -->
+    <section class="page" id="page-layanan">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Layanan Kami</span>
+          <h1>Solusi digital yang dirancang sederhana, rapi, dan tepat guna.</h1>
+          <p>Kami membantu individu, komunitas, maupun pelaku usaha membangun kehadiran digital dan alat bantu kerja tanpa ribet.</p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="card span-6">
+            <div class="card-icon">📱</div>
+            <h3>Pengembangan Aplikasi Android</h3>
+            <p>Merancang aplikasi ringan, mudah digunakan, dan fokus pada efisiensi — mulai dari alat otomasi hingga kebutuhan khusus untuk operasional sehari-hari.</p>
+          </div>
+          <div class="card span-6">
+            <div class="card-icon">🌐</div>
+            <h3>Pembuatan Website &amp; Profil Usaha</h3>
+            <p>Website modern yang responsif di HP maupun desktop untuk profil perusahaan, toko online, sekolah, komunitas, atau portofolio profesional.</p>
+          </div>
+          <div class="card span-12" style="grid-column: span 12;">
+            <div class="card-icon">💻</div>
+            <h3>Perangkat Komputer &amp; Handphone</h3>
+            <p>Melayani kebutuhan teknis, penyesuaian, instalasi, serta layanan seputar perangkat komputer dan handphone dengan komunikasi yang jelas.</p>
+          </div>
+        </div>
+
+        <div class="cta-banner">
+          <h2>Butuh bantuan untuk proyekmu?</h2>
+          <p>Ceritakan kebutuhanmu, kami bantu carikan solusi paling efisien dan sesuai anggaran.</p>
+          <a class="btn btn-primary" href="https://wa.me/6283165222486?text=Halo%20NextyStudio%2C%20saya%20mau%20konsultasi%20layanan." target="_blank" rel="noopener">Konsultasi via WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 4: PRODUK (TAPLENS + PANDUAN PASANG) -->
+    <section class="page" id="page-produk">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Produk Unggulan</span>
+          <h1>Karya yang langsung bisa kamu pakai hari ini.</h1>
+          <p>Dikembangkan secara mandiri oleh NextyStudio dengan pembaruan berkelanjutan.</p>
+        </div>
+
+        <div class="spotlight">
+          <div>
+            <div class="spotlight-app">
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjI0IiBmaWxsPSIjNWIzZGY1Ii8+PGNpcmNsZSBjeD0iNDQiIGN5PSI0NCIgcj0iMjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI4Ii8+PHBhdGggZD0iTTYwIDYwTDc4IDc4IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjQ0IiBjeT0iNDQiIHI9IjciIGZpbGw9IiMzNWUwZDAiLz48L3N2Zz4=" alt="Ikon TapLens">
+              <div>
+                <span class="tag">Android APK • Otomasi Layar</span>
+                <h3>TapLens</h3>
+              </div>
+            </div>
+            <p class="lead">Aplikasi otomatis untuk membantu pekerjaan berulang di HP Android. TapLens mengenali target gambar di layar, lalu mengetuknya secara tepat untukmu.</p>
+            <ul class="feature-list">
+              <li>Deteksi berbasis gambar — mengetuk hanya saat target muncul</li>
+              <li>Cocok untuk ketukan berulang dan tugas rutin yang makan waktu</li>
+              <li>Ringan dan langsung unduh tanpa perantara Google Drive</li>
+              <li>Pemrosesan gambar berjalan lokal di perangkatmu</li>
+            </ul>
+            <a class="btn btn-primary" href="https://github.com/nextystudio1/taplens-rilis/releases/latest/download/TapLens.apk" target="_blank" rel="noopener">Download TapLens APK</a>
+          </div>
+
+          <div class="perm-box">
+            <h4>Izin yang Digunakan &amp; Transparansi</h4>
+            <div class="perm-item">
+              <strong>Aksesibilitas</strong>
+              <span>Digunakan untuk menjalankan perintah ketukan otomatis sesuai konfigurasi target.</span>
+            </div>
+            <div class="perm-item">
+              <strong>Rekam Layar</strong>
+              <span>Digunakan secara lokal untuk mendeteksi gambar target di layar perangkatmu.</span>
+            </div>
+            <div class="perm-item">
+              <strong>Tampil di Atas Aplikasi Lain</strong>
+              <span>Digunakan untuk menampilkan kontrol mengambang TapLens saat aktif.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head" style="margin-top:48px;margin-bottom:28px;">
+          <span class="eyebrow">Panduan Instalasi</span>
+          <h2>Cara memasang TapLens di Android.</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="card">
+            <span class="step-num">01. UNDUH</span>
+            <h3>Unduh File APK</h3>
+            <p>Tekan tombol Download TapLens APK di atas, file akan langsung terunduh ke perangkatmu.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">02. IZINKAN</span>
+            <h3>Izinkan Pemasangan</h3>
+            <p>Buka file APK yang sudah terunduh, lalu izinkan instalasi dari sumber ini jika diminta Android.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">03. PASANG</span>
+            <h3>Instal &amp; Jalankan</h3>
+            <p>Tekan Instal, tunggu selesai, lalu buka TapLens dan atur target deteksimu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 5: TOKO -->
+    <section class="page" id="page-toko">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Toko &amp; Katalog</span>
+          <h1>Pilih barang, langsung klik untuk order via WhatsApp.</h1>
+          <p>Gunakan filter atau pencarian di bawah untuk menemukan produk, lalu klik kartunya untuk langsung memesan di WhatsApp NextyStudio.</p>
+        </div>
+
+        <div class="store-controls">
+          <div class="filter-pills" id="filterPills"></div>
+          <div class="search-box">
+            <input type="search" id="searchProduk" placeholder="Cari produk atau jasa...">
+          </div>
+        </div>
+
+        <div class="store-grid" id="daftar-produk"></div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 6: ALUR KERJA -->
+    <section class="page" id="page-alur">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Alur Kerja</span>
+          <h1>Tiga langkah sederhana dari ide hingga selesai.</h1>
+          <p>Proses kerja transparan agar kamu selalu tahu progres proyekmu dari awal sampai serah terima.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="card">
+            <span class="step-num">LANGKAH 01</span>
+            <h3>Hubungi Kami</h3>
+            <p>Ceritakan kebutuhan website, aplikasi, atau perangkatmu secara singkat melalui WhatsApp.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">LANGKAH 02</span>
+            <h3>Diskusi &amp; Kesepakatan</h3>
+            <p>Kami bahas detail fitur, estimasi waktu pengerjaan, dan biaya secara jelas sejak awal.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">LANGKAH 03</span>
+            <h3>Pengerjaan &amp; Serah Terima</h3>
+            <p>Produk dikerjakan sesuai kesepakatan hingga siap digunakan dan diuji di perangkatmu.</p>
+          </div>
+        </div>
+        <div class="cta-banner">
+          <h2>Siap memulai proyek pertamamu?</h2>
+          <p>Klik tombol di bawah untuk langsung terhubung dengan tim NextyStudio di WhatsApp.</p>
+          <a class="btn btn-primary" href="https://wa.me/6283165222486?text=Halo%20NextyStudio%2C%20saya%20mau%20mulai%20diskusi%20proyek." target="_blank" rel="noopener">Mulai Diskusi di WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 7: FAQ -->
+    <section class="page" id="page-faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Tanya Jawab</span>
+          <h1>Pertanyaan yang sering diajukan.</h1>
+          <p>Jawaban singkat seputar TapLens, proses pemesanan, dan layanan NextyStudio.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Apakah file TapLens diunduh lewat Google Drive?</summary>
+            <p>Tidak. Tekan tombol Download TapLens APK di halaman Produk, file akan langsung terunduh ke perangkatmu.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Kenapa muncul peringatan izin saat memasang APK?</summary>
+            <p>Itu adalah prosedur keamanan standar Android untuk aplikasi yang dipasang di luar Google Play Store.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Bagaimana cara memesan barang atau jasa di Toko?</summary>
+            <p>Cukup klik kartu produk yang kamu mau di halaman Toko, nanti otomatis langsung terbuka chat WhatsApp NextyStudio dengan format pesanan barang tersebut.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Kapan jam operasional layanan NextyStudio?</summary>
+            <p>Kami melayani chat dan pemesanan setiap hari pukul 08.00 – 22.00 WIB melalui WhatsApp 083165222486.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 8: KETENTUAN & PRIVASI -->
+    <section class="page" id="page-kebijakan">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Legal &amp; Privasi</span>
+          <h1>Ketentuan Layanan &amp; Kebijakan Privasi.</h1>
+          <p>Komitmen transparansi NextyStudio kepada setiap pengguna produk dan pelanggan toko.</p>
+        </div>
+        <div class="legal-stack">
+          <div class="card">
+            <h3>1. Privasi Aplikasi TapLens</h3>
+            <p>TapLens menggunakan izin Aksesibilitas, Rekam Layar, dan Tampil di Atas Aplikasi Lain semata-mata untuk menjalankan deteksi gambar dan ketukan otomatis secara lokal di perangkatmu. NextyStudio tidak menyimpan, merekam, atau mengirimkan tampilan layarmu ke server mana pun.</p>
+          </div>
+          <div class="card">
+            <h3>2. Pemesanan &amp; Transaksi di Toko</h3>
+            <p>Semua transaksi dilakukan langsung melalui WhatsApp resmi NextyStudio (083165222486). Pastikan selalu mengonfirmasi harga, detail barang/jasa, serta estimasi pengerjaan sebelum melakukan pembayaran.</p>
+          </div>
+          <div class="card">
+            <h3>3. Dukungan &amp; Garansi</h3>
+            <p>Setiap proyek pembuatan website atau aplikasi dilengkapi dukungan penyesuaian awal sesuai kesepakatan bersama. Untuk kendala teknis atau pertanyaan lebih lanjut, silakan hubungi email nextystudio1@gmail.com atau WhatsApp resmi kami.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Corporate Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#beranda">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj48c3RvcCBzdG9wLWNvbG9yPSIjN2M1Y2ZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzVlMGQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTAwIiByPSI5NiIgZmlsbD0iIzBiMGExZiIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iODYiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSI0MDAgMTQwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iMTgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTYyIDE0MlY2NkwxMjggMTM0VjYwIi8+PHBhdGggZD0iTTEwNiA3OEwxMjggNTZMMTUwIDc4Ii8+PC9nPjwvc3ZnPg==" alt="Logo NextyStudio">
+            <span>NextyStudio</span>
+          </a>
+          <p>Studio kreatif digital yang berfokus pada pengembangan aplikasi Android, website modern, serta solusi perangkat komputer dan handphone.</p>
+          <p class="footer-meta">📍 Indonesia (Layanan Online) • 08.00 – 22.00 WIB</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Halaman</h4>
+          <ul>
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#tentang">Tentang Kami</a></li>
+            <li><a href="#layanan">Layanan</a></li>
+            <li><a href="#produk">Produk</a></li>
+            <li><a href="#toko">Toko</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Bantuan &amp; Legal</h4>
+          <ul>
+            <li><a href="#alur">Alur Kerja</a></li>
+            <li><a href="#faq">Tanya Jawab</a></li>
+            <li><a href="#kebijakan">Ketentuan &amp; Privasi</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Kontak Resmi</h4>
+          <ul>
+            <li><a href="https://wa.me/6283165222486" target="_blank" rel="noopener">WA: 083165222486</a></li>
+            <li><a href="mailto:nextystudio1@gmail.com">nextystudio1@gmail.com</a></li>
+            <li><a href="https://www.tiktok.com/@nextystudio1" target="_blank" rel="noopener">TikTok: @nextystudio1</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 NextyStudio. Hak cipta dilindungi.</span>
+        <span>Dibangun dengan fokus pada kecepatan &amp; kesederhanaan.</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Floating WhatsApp Button -->
+  <a class="wa-float" href="https://wa.me/6283165222486?text=Halo%20NextyStudio%2C%20saya%20mau%20tanya-tanya." target="_blank" rel="noopener" aria-label="Chat WhatsApp NextyStudio">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .5C7.4.5.5 7.4.5 16c0 2.8.7 5.5 2.1 7.9L.5 31.5l7.8-2c2.3 1.2 5 1.9 7.7 1.9 8.6 0 15.5-6.9 15.5-15.5S24.6.5 16 .5zm0 28.2c-2.4 0-4.7-.6-6.8-1.8l-.5-.3-4.6 1.2 1.2-4.5-.3-.5c-1.3-2.1-2-4.5-2-7 0-7.2 5.8-13 13-13s13 5.8 13 13-5.8 13-13 13zm7.1-9.7c-.4-.2-2.3-1.1-2.6-1.3-.3-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.6.2-.2.3-.4.4-.6.1-.2.1-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.7c-.3 0-.7.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.4 3.6 1.6 3.8c.2.2 2.7 4.1 6.5 5.8.9.4 1.6.6 2.2.8.9.3 1.7.2 2.4.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>
+    <span>Chat WA</span>
+  </a>
+
+  <script>
+    // Sistem Multi-Halaman
+    const pages = ['beranda', 'tentang', 'layanan', 'produk', 'toko', 'alur', 'faq', 'kebijakan'];
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function showPage() {
+      const hash = location.hash.replace('#', '');
+      const target = pages.includes(hash) ? hash : 'beranda';
+
+      document.querySelectorAll('.page').forEach(sec => {
+        sec.classList.toggle('active', sec.id === 'page-' + target);
+      });
+      document.querySelectorAll('[data-nav]').forEach(link => {
+        link.classList.toggle('active', link.dataset.nav === target);
+      });
+
+      mobileMenu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    window.addEventListener('hashchange', showPage);
+    showPage();
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', isOpen);
+    });
+
+    // =====================================================
+    // DAFTAR BARANG TOKO — Cukup tambah / edit di sini!
+    // kategori: contoh "Template", "Jasa", "Produk Digital"
+    // gambar: contoh "img/barang1.jpg" (kosongkan "" kalau belum ada)
+    // harga: angka saja (contoh: 50000), otomatis jadi Rp50.000
+    // =====================================================
+    const PRODUK = [
+      {
+        kategori: "Template",
+        gambar: "",
+        nama: "Template Website Profil",
+        harga: 100000
+      },
+      {
+        kategori: "Jasa",
+        gambar: "",
+        nama: "Jasa Pembuatan Website",
+        harga: 250000
+      },
+      {
+        kategori: "Produk Digital",
+        gambar: "",
+        nama: "Contoh Produk Lainnya",
+        harga: 50000
+      }
+    ];
+    // =====================================================
+
+    const filterPills = document.getElementById('filterPills');
+    const searchInput = document.getElementById('searchProduk');
+    const container = document.getElementById('daftar-produk');
+
+    const kategoriUnik = ["Semua", ...new Set(PRODUK.map(p => p.kategori))];
+    let kategoriAktif = "Semua";
+
+    function renderFilter() {
+      filterPills.innerHTML = kategoriUnik.map(k =>
+        `<button class="filter-btn ${k === kategoriAktif ? 'active' : ''}" data-kat="${k}">${k}</button>`
+      ).join('');
+
+      filterPills.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          kategoriAktif = btn.dataset.kat;
+          renderFilter();
+          renderProduk();
+        });
+      });
+    }
+
+    function renderProduk() {
+      const q = searchInput.value.trim().toLowerCase();
+      const hasil = PRODUK.filter(p => {
+        const cocokKat = kategoriAktif === "Semua" || p.kategori === kategoriAktif;
+        const cocokCari = p.nama.toLowerCase().includes(q) || p.kategori.toLowerCase().includes(q);
+        return cocokKat && cocokCari;
+      });
+
+      if (hasil.length === 0) {
+        container.innerHTML = `<div class="empty-state">Tidak ada produk yang cocok dengan pencarianmu.</div>`;
+        return;
+      }
+
+      container.innerHTML = hasil.map(p => {
+        const hargaTampil = "Rp" + p.harga.toLocaleString("id-ID");
+        const pesanWA = `Halo NextyStudio, saya mau order:
+• Produk: ${p.nama}
+• Harga: ${hargaTampil}`;
+        const waLink = "https://wa.me/6283165222486?text=" + encodeURIComponent(pesanWA);
+        const thumb = p.gambar
+          ? `<img src="${p.gambar}" alt="${p.nama}" loading="lazy">`
+          : `<span>Foto Produk</span>`;
+
+        return `
+          <a class="product-card" href="${waLink}" target="_blank" rel="noopener">
+            <div class="product-thumb">
+              <span class="cat-tag">${p.kategori}</span>
+              ${thumb}
+            </div>
+            <div class="product-body">
+              <div class="product-name">${p.nama}</div>
+              <div class="product-price">${hargaTampil}</div>
+              <div class="product-hint">
+                <span>Klik untuk order via WA</span>
+                <span>→</span>
+              </div>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    searchInput.addEventListener('input', renderProduk);
+    renderFilter();
+    renderProduk();
+
+    // =====================================================
+    // SISTEM ULASAN ASLI (Bintang 1–5 + Ulasan)
+    // =====================================================
+    const STORAGE_KEY_ULASAN = 'nextystudio_ulasan_v1';
+    const listUlasan = document.getElementById('listUlasan');
+    const emptyUlasan = document.getElementById('emptyUlasan');
+    const formUlasan = document.getElementById('formUlasan');
+    const starButtons = document.querySelectorAll('#starPicker .star-pick');
+    let selectedStar = 5;
+
+    function updateStars(val) {
+      selectedStar = val;
+      starButtons.forEach(btn => {
+        btn.classList.toggle('selected', Number(btn.dataset.star) <= val);
+      });
+    }
+
+    starButtons.forEach(btn => {
+      btn.addEventListener('click', () => updateStars(Number(btn.dataset.star)));
+    });
+
+    function loadUlasan() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_ULASAN)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function renderUlasan() {
+      const items = loadUlasan();
+      emptyUlasan.style.display = items.length ? 'none' : 'block';
+      listUlasan.innerHTML = items.map(u => {
+        const bintang = '★'.repeat(u.bintang) + '☆'.repeat(5 - u.bintang);
+        return `
+          <div class="testi-card">
+            <div class="stars">${bintang}</div>
+            <p>"${escapeHtml(u.pesan)}"</p>
+            <div class="testi-author">
+              <strong>${escapeHtml(u.nama)}</strong>
+              <span>${escapeHtml(u.tanggal)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    formUlasan.addEventListener('submit', e => {
+      e.preventDefault();
+      const nama = document.getElementById('revNama').value.trim();
+      const pesan = document.getElementById('revPesan').value.trim();
+      if (!nama || !pesan) return;
+
+      const items = loadUlasan();
+      items.unshift({
+        nama,
+        pesan,
+        bintang: selectedStar,
+        tanggal: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+      });
+      localStorage.setItem(STORAGE_KEY_ULASAN, JSON.stringify(items));
+      formUlasan.reset();
+      updateStars(5);
+      renderUlasan();
+    });
+
+    renderUlasan();
+  </script>
+</body>
+</html>
