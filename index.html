@@ -300,15 +300,43 @@
     /* Social Proof / Testimoni */
     .trust-block { margin-top: 64px; }
     .trust-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.02em; }
-    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .testi-marquee-wrap {
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      margin: 0 -24px;
+      padding: 6px 24px 12px;
+      mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+    }
+    .testi-marquee-wrap::-webkit-scrollbar { display: none; }
+    .testi-grid {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+    }
+    .testi-grid.auto-scroll {
+      animation: testiScroll 28s linear infinite;
+    }
+    .testi-marquee-wrap:hover .testi-grid.auto-scroll,
+    .testi-marquee-wrap:active .testi-grid.auto-scroll {
+      animation-play-state: paused;
+    }
+    @keyframes testiScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
     .testi-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 24px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
+      width: 300px;
+      flex-shrink: 0;
     }
     .stars { color: #fbbf24; font-size: 0.9rem; letter-spacing: 2px; }
     .testi-card p { color: #dcdbe8; font-size: 0.92rem; line-height: 1.6; }
@@ -645,7 +673,7 @@
     .wa-float svg { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }
 
     @media (max-width: 960px) {
-      .hero-grid, .spotlight, .testi-grid { grid-template-columns: 1fr; }
+      .hero-grid, .spotlight { grid-template-columns: 1fr; }
       .span-6, .span-4, .span-8 { grid-column: span 12; }
       .steps-grid { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -765,7 +793,9 @@
         <!-- Testimoni / Ulasan Asli -->
         <div class="trust-block" id="ulasan">
           <h2 class="trust-title">Ulasan Pengguna &amp; Klien</h2>
-          <div class="testi-grid" id="listUlasan"></div>
+          <div class="testi-marquee-wrap">
+            <div class="testi-grid" id="listUlasan"></div>
+          </div>
           <div class="review-empty" id="emptyUlasan">Belum ada ulasan yang masuk. Jadilah yang pertama memberikan bintang dan ulasan untuk NextyStudio!</div>
 
           <form class="review-form-card" id="formUlasan">
@@ -1239,6 +1269,7 @@
       onSnapshot,
       query,
       orderBy,
+      limit,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
@@ -1291,13 +1322,14 @@
       });
     }
 
-    // Tampilkan ulasan secara real-time dari Firestore
-    const q = query(ulasanRef, orderBy("createdAt", "desc"));
+    // Tampilkan ulasan secara real-time dari Firestore (slider/marquee ke samping)
+    const q = query(ulasanRef, orderBy("createdAt", "desc"), limit(30));
     onSnapshot(q, snapshot => {
       const items = [];
       snapshot.forEach(doc => items.push(doc.data()));
       emptyUlasan.style.display = items.length ? 'none' : 'block';
-      listUlasan.innerHTML = items.map(u => {
+
+      const cardsHtml = items.map(u => {
         const bintangNum = Math.min(5, Math.max(1, Number(u.bintang) || 5));
         const bintang = '★'.repeat(bintangNum) + '☆'.repeat(5 - bintangNum);
         return `
@@ -1311,6 +1343,17 @@
           </div>
         `;
       }).join('');
+
+      // Kalau ulasan >= 2, duplikat agar animasi jalan ke samping mulus tanpa putus
+      if (items.length >= 2) {
+        listUlasan.innerHTML = cardsHtml + cardsHtml;
+        listUlasan.classList.add('auto-scroll');
+        const durasi = Math.max(20, items.length * 7);
+        listUlasan.style.animationDuration = durasi + 's';
+      } else {
+        listUlasan.innerHTML = cardsHtml;
+        listUlasan.classList.remove('auto-scroll');
+      }
     }, err => {
       console.error("Gagal memuat ulasan:", err);
       revStatus.textContent = "Ulasan belum dapat dimuat. Pastikan Firestore Database & Rules sudah aktif.";
