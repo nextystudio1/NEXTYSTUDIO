@@ -787,7 +787,7 @@
               <textarea id="revPesan" placeholder="Ceritakan pengalamanmu memakai produk atau layanan NextyStudio..." required></textarea>
             </div>
             <button type="submit" class="btn btn-primary btn-sm">Kirim Ulasan</button>
-            <div class="review-note">Sementara ulasan tersimpan lokal di browser. Nanti siap disambungkan ke Firebase Firestore agar muncul untuk semua pengunjung.</div>
+            <div class="review-note" id="revStatus">Ulasan tersimpan secara real-time dan tampil untuk semua pengunjung.</div>
           </form>
         </div>
       </div>
@@ -1226,13 +1226,42 @@
     renderFilter();
     renderProduk();
 
-    // =====================================================
-    // SISTEM ULASAN ASLI (Bintang 1–5 + Ulasan)
-    // =====================================================
-    const STORAGE_KEY_ULASAN = 'nextystudio_ulasan_v1';
+  </script>
+
+  <!-- Firebase Firestore (Real-Time Ulasan Asli) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCIrb0tLTG2eSQdOvcgjDkpNFSKphV_qlw",
+      authDomain: "nextystudio.firebaseapp.com",
+      projectId: "nextystudio",
+      storageBucket: "nextystudio.firebasestorage.app",
+      messagingSenderId: "31024068965",
+      appId: "1:31024068965:web:58e183d4c5f632d1b2c98c",
+      measurementId: "G-2EZF94R2BT"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    getAnalytics(app);
+    const db = getFirestore(app);
+    const ulasanRef = collection(db, "ulasan");
+
     const listUlasan = document.getElementById('listUlasan');
     const emptyUlasan = document.getElementById('emptyUlasan');
     const formUlasan = document.getElementById('formUlasan');
+    const revStatus = document.getElementById('revStatus');
+    const submitBtn = formUlasan.querySelector('button[type="submit"]');
     const starButtons = document.querySelectorAll('#starPicker .star-pick');
     let selectedStar = 5;
 
@@ -1247,58 +1276,75 @@
       btn.addEventListener('click', () => updateStars(Number(btn.dataset.star)));
     });
 
-    function loadUlasan() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY_ULASAN)) || [];
-      } catch {
-        return [];
-      }
-    }
-
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, s => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[s]));
     }
 
-    function renderUlasan() {
-      const items = loadUlasan();
+    function formatTanggal(ts) {
+      if (!ts || !ts.toDate) return "Baru saja";
+      return ts.toDate().toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
+    }
+
+    // Tampilkan ulasan secara real-time dari Firestore
+    const q = query(ulasanRef, orderBy("createdAt", "desc"));
+    onSnapshot(q, snapshot => {
+      const items = [];
+      snapshot.forEach(doc => items.push(doc.data()));
       emptyUlasan.style.display = items.length ? 'none' : 'block';
       listUlasan.innerHTML = items.map(u => {
-        const bintang = '★'.repeat(u.bintang) + '☆'.repeat(5 - u.bintang);
+        const bintangNum = Math.min(5, Math.max(1, Number(u.bintang) || 5));
+        const bintang = '★'.repeat(bintangNum) + '☆'.repeat(5 - bintangNum);
         return `
           <div class="testi-card">
             <div class="stars">${bintang}</div>
-            <p>"${escapeHtml(u.pesan)}"</p>
+            <p>"${escapeHtml(u.pesan || '')}"</p>
             <div class="testi-author">
-              <strong>${escapeHtml(u.nama)}</strong>
-              <span>${escapeHtml(u.tanggal)}</span>
+              <strong>${escapeHtml(u.nama || 'Pengguna')}</strong>
+              <span>${escapeHtml(formatTanggal(u.createdAt))}</span>
             </div>
           </div>
         `;
       }).join('');
-    }
+    }, err => {
+      console.error("Gagal memuat ulasan:", err);
+      revStatus.textContent = "Ulasan belum dapat dimuat. Pastikan Firestore Database & Rules sudah aktif.";
+    });
 
-    formUlasan.addEventListener('submit', e => {
+    // Kirim ulasan baru ke Firestore
+    formUlasan.addEventListener('submit', async e => {
       e.preventDefault();
       const nama = document.getElementById('revNama').value.trim();
       const pesan = document.getElementById('revPesan').value.trim();
       if (!nama || !pesan) return;
 
-      const items = loadUlasan();
-      items.unshift({
-        nama,
-        pesan,
-        bintang: selectedStar,
-        tanggal: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
-      });
-      localStorage.setItem(STORAGE_KEY_ULASAN, JSON.stringify(items));
-      formUlasan.reset();
-      updateStars(5);
-      renderUlasan();
-    });
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Mengirim...";
+      revStatus.textContent = "Menyimpan ulasan...";
 
-    renderUlasan();
+      try {
+        await addDoc(ulasanRef, {
+          nama,
+          pesan,
+          bintang: selectedStar,
+          createdAt: serverTimestamp()
+        });
+        formUlasan.reset();
+        updateStars(5);
+        revStatus.textContent = "Terima kasih! Ulasanmu berhasil dikirim dan langsung tampil.";
+      } catch (err) {
+        console.error("Gagal mengirim ulasan:", err);
+        revStatus.textContent = "Gagal mengirim ulasan. Pastikan Firestore Database & Rules sudah disetel.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Kirim Ulasan";
+      }
+    });
   </script>
 </body>
 </html>
